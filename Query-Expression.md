@@ -17,6 +17,8 @@ Query Expression supports following types of literals:
   - [+|-|][integral interval value][unit, H|M|S|d|m|y]
 - ObjectId, prefxing with `$id:`
 
+All unquoted strings, when not maching any of operators and not in the form of a function call, will be interpreted as a string literal.
+
 # Operators
 
 - `=` for omitted equal comparision
