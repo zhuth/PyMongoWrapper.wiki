@@ -1,6 +1,6 @@
 # Overview
 
-Query Expression is a snippet of code for queries on MongoDB.
+Query Expression is a shorthand for queries on MongoDB.
 
 # Literals
 
