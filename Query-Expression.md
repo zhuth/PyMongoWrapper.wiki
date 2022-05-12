@@ -1,0 +1,52 @@
+# Overview
+
+Query Expression is a snippet of code for queries on MongoDB.
+
+# Literals
+
+Query Expression supports following types of literals:
+
+- strings, quoted with `'` or `"` for normal use, `` ` `` for escaped string
+- integer
+- float, in forms of decimal fraction
+- boolean, given with `true` and `false`, case-insensitive
+- None, given with `none` or `null`, case-insensitive
+- datetime or timestamp, given in forms of:
+  - yyyy-mm-dd
+  - mm/dd/yyyy
+  - [+|-|][integral interval value][unit, H|M|S|d|m|y]
+- ObjectId, prefxing with `$id:`
+
+# Operators
+
+- `=` for omitted equal comparision
+- `>`, `<`, `>=`, `<=`, `!=` for arithmetic comparision
+- `%` for regular expression matching (`'$regex'`)
+- `%%` for text search (`'$search'`)
+- `=>` and `;` for concatenating lists or forming a list from elements
+- `|` for logical _or_
+- `&` and `,` for logical _and_
+
+# Brackets
+
+- `[` and `]` marks the starting and ending of a list
+- `(` and `)` marks a literal, a dict, or a function call
+
+# Mechanism
+
+Use of comma in Query Expression is tricky for that it is essentially a logical _and_. However, as conditions referring to different fields can be merged into one dict, `(field1=val1, field2=val2)` can represent a dict like `{'field1': 'val1', 'field2': 'val2'}`. We use this in function calls. For instance, `replaceAll(input=$content, replacement='@', find='#')`
+
+# External Function
+
+Query Expression may call external function registered to the parser. The external function should accept one optional parameter, be it a `MongoOperand`, a dict, or a above-listed literal value, and returning a dict or above-listed literal value.
+
+For example, the following external function returns currently logined user name:
+
+```python
+def _me(param=''):
+    return request.user
+```
+
+# Error Handling
+
+For unmatched brackets, function calls, and other types of syntactical error, an `EvaluationError` will be raised, containing the position of the operator where unrecoverable error take place. For errors like dismatching type conversion, native errors will be raised or None will be returned.
