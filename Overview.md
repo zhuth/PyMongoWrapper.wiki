@@ -1,5 +1,3 @@
-Welcome to the PyMongoWrapper wiki!
-
 # Objective
 
 This reporsitory is created to mitigate the usage of nested dict objects in Python when connecting to MongoDB with `pymongo`. It provides an object-oriented model for accessing MongoDB databases, and may also help for those who are more familiar to SQL databases.
