@@ -27,16 +27,20 @@ All unquoted strings, when not maching any of operators and not in the form of a
 - `%%` for text search (`'$search'`)
 - `=>` and `;` for concatenating lists or forming a list from elements
 - `|` for logical _or_
-- `&` and `,` for logical _and_
+- `&` for logical _and_
+
+NB: `;` and `=>` are different when the operand is a list. `a; [b]` will give `[a, [b]]` while `a => [b]` will give `[a, b]`. We recommend to use `=>` when describing aggregation pipeline.
 
 # Brackets
 
 - `[` and `]` marks the starting and ending of a list
 - `(` and `)` marks a literal, a dict, or a function call
 
-# Mechanism
+# Use of Comma `,`
 
-Use of comma in Query Expression is tricky for that it is essentially a logical _and_. However, as conditions referring to different fields can be merged into one dict, `(field1=val1, field2=val2)` can represent a dict like `{'field1': 'val1', 'field2': 'val2'}`. We use this in function calls. For instance, `replaceAll(input=$content, replacement='@', find='#')`
+Use of comma in Query Expression is tricky for that it is (in most cases) essentially a logical _and_. However, as conditions referring to different fields can be merged into one dict, `(field1=val1, field2=val2)` can represent a dict like `{'field1': 'val1', 'field2': 'val2'}`. We use this in function calls. For instance, `replaceAll(input=$content, replacement='@', find='#')`.
+
+However, when commas are placed directly in a list, marked with `[]`, it will be interpreted as a `;` operator. Therefore, `[a, b, c]` is equivalent to `[a; b; c]`. This do not influence commas placed in nested `()` brackets as is the case for function calls or dicts. `[a, (x=1, y=2)]` will give `['a', {'x': 1, 'y': 2}]`.
 
 # External Function
 
