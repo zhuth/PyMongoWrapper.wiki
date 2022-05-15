@@ -39,9 +39,3 @@ Functions are objects that are callable in Python, accepting indefinite argument
  '@', 'find': '#'}}`, while `Fn.ifNull(Var.title, 'Untitled')` stands for `{'$ifNull': ['$title', 'Untitled']}`.
 
 Caution: `PyMongoWrapper` does not check for argument names and types, and provides no guarantee that all fields and variables could be used as wished. `F`, `Fn`, and `Var` objects are essentially shorthands to their repsective string and dict representation. For instance, `Post.query().update(Fn.replaceAll(input=Var.content, replacement='@', find='#'))` will replace all '@' in `content` field to '#', but `Post.query().update(Fn.replaceAll(input=Field.content, replacement='@', find='#'))` will only replace from the literal string 'content', leaving the content field for all objects in `post` collection to be 'content'.
-
-# Query Expression
-
-`QueryExprParser` converts a query expression (string) to a nested dict, which can be used in `DbObject.query` as well as in raw `pymongo` cursor.
-
-Refer to [Query Expression] for syntax.
